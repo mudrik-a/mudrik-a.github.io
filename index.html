@@ -4,315 +4,259 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mohammad Mudrik Mujayyin — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #fafafa;
       --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --border: #e2e8f0;
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #1d4ed8;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 0 24px;
+    .container { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
     }
+    .nav-brand { font-weight: 600; color: var(--text); text-decoration: none; }
+    .nav-links { display: flex; gap: 20px; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
 
     /* Header / Hero */
-    header {
-      padding: 72px 0 48px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .badge {
-      display: inline-block;
-      background: #dbeafe;
-      color: var(--accent);
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-
-    h1 {
-      font-size: 2.25rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+    header { padding: 56px 0 44px; border-bottom: 1px solid var(--border); }
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
       margin-bottom: 12px;
     }
-
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
     .subtitle {
-      font-size: 1.05rem;
-      color: var(--muted);
-      max-width: 640px;
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      max-width: 620px;
       margin-bottom: 24px;
     }
-
-    .cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-block;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-      padding: 10px 18px;
-      border-radius: 8px;
-      transition: background 0.15s, border-color 0.15s;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
+    .cta-group { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.92rem; font-weight: 500; }
+    .cta-group a {
       color: var(--text);
-      border: 1px solid var(--border);
+      text-decoration: none;
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 2px;
     }
-
-    .btn-secondary:hover {
-      border-color: #cbd5e1;
-      background: #f1f5f9;
-    }
+    .cta-group a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
     /* Sections */
-    section {
-      padding: 44px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    section:last-of-type {
-      border-bottom: none;
-    }
-
-    h2 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin-bottom: 20px;
-      letter-spacing: -0.01em;
-    }
-
-    /* Skills */
-    .skills-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .skill-tag {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text);
+    section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
+    .section-title {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 24px;
     }
 
     /* Projects */
     .project-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 24px;
       margin-bottom: 20px;
     }
-
-    .project-card:last-child {
-      margin-bottom: 0;
-    }
-
+    .project-card:last-child { margin-bottom: 0; }
     .project-header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: baseline;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-
-    .project-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-
+    .project-title { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; }
     .project-date {
-      font-size: 0.85rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
       color: var(--muted);
     }
-
-    .project-role {
+    .project-role { font-size: 0.88rem; font-weight: 500; color: var(--accent); margin-bottom: 12px; }
+    .project-desc { color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 14px; }
+    .highlights {
+      list-style: none;
+      margin-bottom: 16px;
+      color: var(--text-secondary);
       font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 10px;
     }
-
-    .project-desc {
+    .highlights li { padding-left: 14px; position: relative; margin-bottom: 5px; }
+    .highlights li::before { content: "—"; position: absolute; left: 0; color: var(--muted); }
+    .stack-line {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
       color: var(--muted);
-      font-size: 0.95rem;
       margin-bottom: 14px;
     }
+    .project-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.88rem; font-weight: 500; }
+    .project-links a { color: var(--accent); text-decoration: none; }
+    .project-links a:hover { text-decoration: underline; }
 
-    .tech-stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
+    /* Skills */
+    .skills-table {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      row-gap: 12px;
+      column-gap: 20px;
+      font-size: 0.93rem;
     }
-
-    .tech-pill {
-      background: #f1f5f9;
-      color: #334155;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 6px;
+    @media (max-width: 600px) {
+      .skills-table { grid-template-columns: 1fr; row-gap: 4px; }
+      .skill-label { margin-top: 10px; }
     }
-
-    .project-link {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .project-link:hover {
-      text-decoration: underline;
-    }
+    .skill-label { color: var(--muted); font-weight: 500; }
+    .skill-value { color: var(--text); }
 
     /* Contact */
-    .contact-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .contact-list a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .contact-list a:hover {
-      text-decoration: underline;
-    }
+    .contact-grid { display: flex; flex-direction: column; gap: 6px; font-size: 0.93rem; color: var(--text-secondary); }
+    .contact-grid a { color: var(--accent); text-decoration: none; }
+    .contact-grid a:hover { text-decoration: underline; }
 
     footer {
-      text-align: center;
       padding: 28px 0 40px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
     }
   </style>
 </head>
 <body>
   <div class="container">
+    <nav>
+      <a href="#" class="nav-brand">mudrik-a</a>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
     <header>
-      <span class="badge">Ilmu Komputer • UPI Bandung</span>
+      <div class="eyebrow">Bandung, Indonesia &middot; Ilmu Komputer, UPI</div>
       <h1>Mohammad Mudrik Mujayyin</h1>
       <p class="subtitle">
-        Mahasiswa semester 5 Ilmu Komputer di Universitas Pendidikan Indonesia yang antusias mempelajari teknologi baru dan terbiasa menyelesaikan proyek pemrograman secara kolaboratif. Mencari kesempatan magang untuk menerapkan ilmu perkuliahan ke dalam proyek nyata.
+        Mahasiswa semester 5 Ilmu Komputer di Universitas Pendidikan Indonesia yang berfokus pada pengembangan backend, arsitektur cloud-native microservices, serta aplikasi web dan mobile full-stack. Terbuka untuk kesempatan magang.
       </p>
       <div class="cta-group">
-        <a href="https://github.com/mudrik-a" target="_blank" class="btn btn-primary">GitHub Profile</a>
-        <a href="https://www.linkedin.com/in/muhammad-mudrik-mujayyin/" target="_blank" class="btn btn-secondary">LinkedIn</a>
-        <a href="mailto:mmudrik01@upi.edu" class="btn btn-secondary">Email Me</a>
+        <a href="https://github.com/mudrik-a" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/muhammad-mudrik-mujayyin/" target="_blank">LinkedIn</a>
+        <a href="mailto:mmudrik01@upi.edu">Email</a>
       </div>
     </header>
 
-    <section id="skills">
-      <h2>Key Skills</h2>
-      <div class="skills-grid">
-        <span class="skill-tag">Go (Golang)</span>
-        <span class="skill-tag">Python</span>
-        <span class="skill-tag">TypeScript / JavaScript</span>
-        <span class="skill-tag">SQL (PostgreSQL &amp; MySQL)</span>
-        <span class="skill-tag">Docker</span>
-        <span class="skill-tag">Git &amp; GitHub</span>
-      </div>
-    </section>
+    <main>
+      <section id="projects">
+        <div class="section-title">Selected Projects</div>
 
-    <section id="projects">
-      <h2>Selected Projects</h2>
+        <article class="project-card">
+          <div class="project-header">
+            <div class="project-title">Go Ride-Hailing Microservices</div>
+            <span class="project-date">Apr 2026 – Jun 2026</span>
+          </div>
+          <div class="project-role">Backend &amp; Cloud-Native Developer</div>
+          <p class="project-desc">
+            Merancang dan membangun arsitektur backend terdistribusi untuk layanan ride-hailing, delivery, dan shopping menggunakan Go dengan pemisahan layer <em>handler</em>, <em>service</em>, dan <em>repository</em>.
+          </p>
+          <ul class="highlights">
+            <li>Terdiri dari layanan independen: <code>gateway</code>, <code>account</code>, <code>location</code>, <code>dispatch</code>, <code>pricing</code>, dan <code>finance</code>.</li>
+            <li>MongoDB dengan geospatial indexing (<code>2dsphere</code>) untuk pencarian lokasi dan PostgreSQL untuk data transaksional.</li>
+            <li>Containerization dengan Docker, orkestrasi Kubernetes (AKS), serta pipeline CI/CD Jenkins.</li>
+          </ul>
+          <div class="stack-line">Go · Docker · Kubernetes (AKS) · Jenkins · MongoDB · PostgreSQL</div>
+          <div class="project-links">
+            <a href="https://github.com/mudrik-a/go-ridehailing-microservices" target="_blank">Source Code &rarr;</a>
+          </div>
+        </article>
 
-      <article class="project-card">
-        <div class="project-header">
-          <div class="project-title">Go Ride-Hailing Microservices</div>
-          <span class="project-date">April 2026 – Juni 2026</span>
-        </div>
-        <div class="project-role">Backend &amp; Systems Developer (Academic Project)</div>
-        <p class="project-desc">
-          Merancang dan membangun arsitektur backend terdistribusi yang terdiri dari 11 layanan independen (<em>account</em>, <em>location</em>, <em>dispatch</em>, <em>finance</em>, <em>pricing</em>, dan <em>gateway</em>) dengan pemisahan struktur <em>handler</em>, <em>service</em>, dan <em>repository</em>.
-        </p>
-        <div class="tech-stack">
-          <span class="tech-pill">Go</span>
-          <span class="tech-pill">MongoDB</span>
-          <span class="tech-pill">PostgreSQL</span>
-          <span class="tech-pill">Docker</span>
-        </div>
-        <a href="https://github.com/mudrik-a/go-ridehailing-microservices" target="_blank" class="project-link">Lihat Repositori di GitHub →</a>
-      </article>
+        <article class="project-card">
+          <div class="project-header">
+            <div class="project-title">Meowlarat — Cat Welfare Platform</div>
+            <span class="project-date">Des 2025 – Jan 2026</span>
+          </div>
+          <div class="project-role">Full-Stack Web &amp; Mobile Developer</div>
+          <p class="project-desc">
+            Platform kesejahteraan kucing telantar lintas platform (web dan mobile) yang terhubung ke satu RESTful API terpadu. Fitur mencakup pelaporan kucing, adopsi, donasi dengan bukti transfer, direktori vet/shelter, artikel edukasi, dan forum komunitas.
+          </p>
+          <ul class="highlights">
+            <li><strong>Web App:</strong> Vue 3, Vite, <code>vue-router</code>, dan <code>axios</code> untuk antarmuka desktop/web.</li>
+            <li><strong>Mobile App:</strong> React Native (Expo) dan TypeScript untuk aplikasi mobile.</li>
+            <li><strong>Backend API:</strong> Express.js dan Prisma ORM dengan database relasional SQL.</li>
+          </ul>
+          <div class="stack-line">Vue 3 · Vite · React Native (Expo) · TypeScript · Express.js · Prisma · SQL</div>
+          <div class="project-links">
+            <a href="https://github.com/mudrik-a/meowlarat-web-backend" target="_blank">Repo Web &amp; Backend &rarr;</a>
+            <a href="https://github.com/mudrik-a/meowlarat-mobile" target="_blank">Repo Mobile App &rarr;</a>
+          </div>
+        </article>
+      </section>
 
-      <article class="project-card">
-        <div class="project-header">
-          <div class="project-title">Meowlarat</div>
-          <span class="project-date">Desember 2025 – Januari 2026</span>
-        </div>
-        <div class="project-role">Full-Stack Mobile Developer (Academic Project)</div>
-        <p class="project-desc">
-          Membangun aplikasi mobile kesejahteraan kucing dengan fitur adopsi, pelaporan kucing, donasi, dan forum komunitas. Mencakup integrasi <em>end-to-end</em> antara antarmuka mobile dan RESTful API backend beserta skema database relasional.
-        </p>
-        <div class="tech-stack">
-          <span class="tech-pill">React Native (Expo)</span>
-          <span class="tech-pill">TypeScript</span>
-          <span class="tech-pill">Express.js</span>
-          <span class="tech-pill">Prisma</span>
-        </div>
-        <a href="https://github.com/mudrik-a/meowlarat-mobile" target="_blank" class="project-link">Lihat Repositori di GitHub →</a>
-      </article>
-    </section>
+      <section id="skills">
+        <div class="section-title">Technical Stack</div>
+        <div class="skills-table">
+          <div class="skill-label">Backend &amp; Cloud</div>
+          <div class="skill-value">Go, Node.js (Express.js), Python, Docker, Kubernetes (AKS / Minikube), Jenkins</div>
 
-    <section id="contact">
-      <h2>Contact</h2>
-      <div class="contact-list">
-        <div>Email: <a href="mailto:mmudrik01@upi.edu">mmudrik01@upi.edu</a></div>
-        <div>WhatsApp: 0857-5927-8881</div>
-        <div>Lokasi: Gegerkalong, Kota Bandung, Jawa Barat</div>
-        <div>LinkedIn: <a href="https://www.linkedin.com/in/muhammad-mudrik-mujayyin/" target="_blank">linkedin.com/in/muhammad-mudrik-mujayyin</a></div>
-      </div>
-    </section>
+          <div class="skill-label">Web &amp; Mobile</div>
+          <div class="skill-value">Vue 3, Vite, React Native (Expo), TypeScript, HTML, CSS, JavaScript</div>
+
+          <div class="skill-label">Database &amp; ORM</div>
+          <div class="skill-value">PostgreSQL, MySQL, MongoDB, Prisma ORM</div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="section-title">Contact</div>
+        <div class="contact-grid">
+          <div>Email: <a href="mailto:mmudrik01@upi.edu">mmudrik01@upi.edu</a></div>
+          <div>WhatsApp: 0857-5927-8881</div>
+          <div>Lokasi: Gegerkalong, Kota Bandung, Jawa Barat</div>
+          <div>LinkedIn: <a href="https://www.linkedin.com/in/muhammad-mudrik-mujayyin/" target="_blank">linkedin.com/in/muhammad-mudrik-mujayyin</a></div>
+        </div>
+      </section>
+    </main>
 
     <footer>
-      &copy; 2026 Mohammad Mudrik Mujayyin.
+      <span>&copy; 2026 Mohammad Mudrik Mujayyin</span>
+      <span>mudrik-a.github.io</span>
     </footer>
   </div>
 </body>
